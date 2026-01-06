@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Movie Recommender</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>Movie Recommender</h1>
+            <p>Select 3 or more favorites to get personalized recommendations</p>
+        </header>
+
+        <section class="selection-area">
+            <div class="search-box">
+                <input type="text" id="movieSearch" placeholder="Search for a movie...">
+                <div id="searchResults" class="results-dropdown"></div>
+            </div>
+            
+            <div class="selected-movies">
+                <h3>Selected Movies (<span id="count">0</span>)</h3>
+                <div id="selectedList" class="tags-container"></div>
+            </div>
+
+            <button id="recommendBtn" class="premium-btn">Show Recommendations</button>
+        </section>
+
+        <section id="resultSection" class="result-section hidden">
+            <h2 id="resultReason">Recommended for You</h2>
+            <div id="recommendationsGrid" class="movies-grid"></div>
+        </section>
+    </div>
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
